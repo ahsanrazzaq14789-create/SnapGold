@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111111"><title>Snap Gold</title>
+<style>
+:root{--bg:#101010;--panel:#1b1b1b;--panel2:#242424;--gold:#d4af37;--text:#f5f1e6;--muted:#aaa;--red:#e36d6d;--green:#72c99a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,Arial,sans-serif}
+header{padding:18px 16px 12px;background:#151515;border-bottom:1px solid #34302a;position:sticky;top:0;z-index:5}
+.brand{font-size:25px;font-weight:800;letter-spacing:1.5px;color:var(--gold)}.sub{color:var(--muted);font-size:11px;letter-spacing:2px}
+nav{display:flex;gap:7px;overflow:auto;padding:10px;background:#151515;position:sticky;top:70px;z-index:4}
+nav button{white-space:nowrap;background:#292929;color:#ddd;border:1px solid #3b3b3b;border-radius:22px;padding:9px 13px}
+nav button.active{background:var(--gold);color:#151515;font-weight:700}
+main{padding:14px;max-width:760px;margin:auto}.page{display:none}.page.active{display:block}
+h2{font-size:20px;margin:5px 0 14px;color:var(--gold)}h3{font-size:15px;margin:16px 0 8px}
+.card{background:var(--panel);border:1px solid #333;border-radius:14px;padding:13px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field{margin-bottom:10px}
+label{display:block;font-size:12px;color:#c7c1b3;margin-bottom:5px}
+input,select,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #45413a;background:#101010;color:white;font:inherit;min-width:0}
+input[type=file]{padding:7px}textarea{min-height:65px;resize:vertical}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 14px;background:var(--gold);color:#171717;font-weight:700}
+button.secondary{background:#343434;color:#eee;border:1px solid #4a4a4a}button.danger{background:#5b2929;color:#fff}button.small{padding:7px 9px;font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:#24211a;border:1px solid #514526;border-radius:12px;padding:12px}.stat b{display:block;color:var(--gold);font-size:21px}
+.muted{color:var(--muted);font-size:12px}.result{font-size:22px;color:var(--gold);font-weight:800;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid #393939;vertical-align:top}th{color:var(--gold)}
+.item{display:flex;gap:10px;align-items:center}.thumb{width:55px;height:55px;object-fit:cover;border-radius:8px;background:#333}
+.pill{display:inline-block;border-radius:20px;background:#333;padding:4px 8px;font-size:11px}
+.notice{padding:10px;border-radius:9px;background:#29251a;color:#e8d9a5;font-size:12px;margin:9px 0}
+.hidden{display:none!important}
+@media(min-width:600px){.statgrid{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body>
+<header><div class="brand">SNAP GOLD</div><div class="sub">JEWELLERY MANAGEMENT</div></header>
+<nav id="tabs">
+<button class="active" data-page="buy">Gold Buy</button><button data-page="cash">Cash Book</button><button data-page="stock">Stock</button><button data-page="convert">Converter</button><button data-page="calc">Calculator</button>
+</nav>
+<main>
+<section id="buy" class="page active">
+<h2>Gold Buy</h2>
+<div class="card">
+<div class="grid">
+<div class="field"><label>Jewellery weight unit</label><select id="buyUnit"><option value="traditional">Tola / Masha / Ratti / Point</option><option value="gram">Gram</option></select></div>
+<div class="field"><label>24K gold price basis</label><select id="priceBasis"><option value="tola">Per Tola</option><option value="gram">Per Gram</option></select></div>
+</div>
+<div id="jewTrad" class="grid">
+<div class="field"><label>Jewellery: Tola</label><input id="jT" type="number" min="0" step="1" value="0"></div><div class="field"><label>Masha</label><input id="jM" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label>Ratti</label><input id="jR" type="number" min="0" step="1" value="0"></div><div class="field"><label>Point</label><input id="jP" type="number" min="0" step="1" value="0"></div>
+</div>
+<div id="jGram" class="field hidden"><label>Jewellery weight (grams)</label><input id="jG" type="number" min="0" step="0.001" value="0"></div>
+<div class="field"><label>Stone weight (grams)</label><input id="stone" type="number" min="0" step="0.001" value="0"></div>
+<div class="grid"><div class="field"><label>Cut deduction basis</label><select id="cutBasis"><option value="tola">Cut per Tola</option><option value="masha">Cut per Masha</option></select></div><div class="field"><label>Cut unit</label><select id="cutUnit"><option value="traditional">Tola / Masha / Ratti / Point</option><option value="gram">Gram</option></select></div></div>
+<div id="cutTrad" class="grid">
+<div class="field"><label id="cutLabel1">Cut Masha</label><input id="cM" type="number" min="0" value="0"></div>
+<div class="field"><label id="cutLabel2">Cut Ratti</label><input id="cR" type="number" min="0" value="0"></div>
+<div class="field"><label id="cutLabel3">Cut Point</label><input id="cP" type="number" min="0" value="0"></div>
+</div>
+<div id="cutGram" class="field hidden"><label>Cut weight (grams)</label><input id="cG" type="number" min="0" step="0.001" value="0"></div>
+<div class="field"><label>24K Gold rate (<span id="rateUnit">PKR / Tola</span>)</label><input id="goldRate" type="number" min="0" step="0.01" placeholder="Enter current rate"></div>
+<div class="actions"><button class="secondary" id="autoRate">↻ Update market rate</button><button class="secondary" id="calculateBuy">Calculate</button></div>
+<div class="notice" id="rateNote">Auto rate is an indicative international spot estimate converted to PKR. Local Sarafa rate may differ; you can edit it anytime.</div>
+</div>
+<div class="card">
+<h3>Calculation</h3><div class="muted">Net gold weight after stone and cut deductions</div><div class="result" id="netWeight">0.000 g</div>
+<div class="grid"><div><div class="muted">Jewellery weight</div><b id="grossOut">0.000 g</b></div><div><div class="muted">Stone deduction</div><b id="stoneOut">0.000 g</b></div><div><div class="muted">Cut deduction</div><b id="cutOut">0.000 g</b></div><div><div class="muted">Total value</div><b class="result" id="valueOut">PKR 0</b></div></div>
+<div class="field"><label>Customer / item name (optional)</label><input id="buyName" placeholder="Name or description"></div>
+<div class="actions"><button id="saveBuy">Save purchase & create slip</button></div>
+<div id="buyHistory"></div>
+</div>
+</section>
+<section id="cash" class="page">
+<h2>Cash Book</h2>
+<div class="card">
+<div class="grid"><div class="field"><label>Entry type</label><select id="cashType"><option value="income">Income</option><option value="expense">Expense</option></select></div><div class="field"><label>Date</label><input id="cashDate" type="date"></div></div>
+<div class="field"><label>Name / Paid by / Paid to</label><input id="cashName" placeholder="Person name"></div>
+<div class="field"><label>Amount (PKR)</label><input id="cashAmount" type="number" min="0" step="0.01"></div>
+<div class="field"><label>Details (optional)</label><textarea id="cashDetail" placeholder="Additional details"></textarea></div>
+<div class="actions"><button id="saveCash">Save entry</button><button class="secondary hidden" id="cancelCashEdit">Cancel edit</button></div>
+<input type="hidden" id="cashEditId">
+</div>
+<div class="statgrid"><div class="stat"><span class="muted">Total income</span><b id="cashIncome">0</b></div><div class="stat"><span class="muted">Total expense</span><b id="cashExpense">0</b></div><div class="stat"><span class="muted">Balance</span><b id="cashBalance">0</b></div></div>
+<div class="card"><h3>Entries</h3><div class="field"><label>Filter date</label><input type="date" id="cashFilter"></div><div id="cashList"></div></div>
+</section>
+<section id="stock" class="page">
+<h2>Stock</h2>
+<div class="card"><div class="grid"><div class="field"><label>Metal</label><select id="stockMetal"><option>Gold</option><option>Silver</option></select></div><div class="field"><label>Item name</label><input id="stockName" placeholder="Ring, bangle, haar..."></div></div>
+<div class="grid"><div class="field"><label>Weight per item (grams)</label><input id="stockWeight" type="number" min="0" step="0.001"></div><div class="field"><label>Quantity</label><input id="stockQty" type="number" min="1" step="1" value="1"></div></div>
+<div class="field"><label>Item photo (optional)</label><input type="file" id="stockPhoto" accept="image/*"></div>
+<div class="actions"><button id="saveStock">Save stock item</button><button class="secondary hidden" id="cancelStockEdit">Cancel edit</button></div><input type="hidden" id="stockEditId"></div>
+<div class="statgrid"><div class="stat"><span class="muted">Gold items</span><b id="goldItems">0</b></div><div class="stat"><span class="muted">Silver items</span><b id="silverItems">0</b></div><div class="stat"><span class="muted">Total quantity</span><b id="stockQtyTotal">0</b></div><div class="stat"><span class="muted">Total weight</span><b id="stockWeightTotal">0 g</b></div></div>
+<div class="card"><div class="grid"><div><h3>Gold Stock</h3><div id="goldStockList"></div></div><div><h3>Silver Stock</h3><div id="silverStockList"></div></div></div></div>
+</section>
+<section id="convert" class="page">
+<h2>Weight Converter</h2>
+<div class="card"><h3>Gram → Tola / Masha / Ratti / Point</h3><div class="field"><label>Grams</label><input id="gramsIn" type="number" min="0" step="0.001" value="0"></div><div class="result" id="gramResult">0-0-0-0</div><div class="muted">Tola - Masha - Ratti - Point</div></div>
+<div class="card"><h3>Tola / Masha / Ratti / Point → Gram</h3><div class="grid"><div class="field"><label>Tola</label><input id="vT" type="number" min="0" value="0"></div><div class="field"><label>Masha</label><input id="vM" type="number" min="0" value="0"></div><div class="field"><label>Ratti</label><input id="vR" type="number" min="0" value="0"></div><div class="field"><label>Point</label><input id="vP" type="number" min="0" value="0"></div></div><div class="result" id="tradResult">0.000 g</div></div>
+</section>
+<section id="calc" class="page">
+<h2>Jewellery Calculator</h2>
+<div class="card"><h3>Add / subtract weights</h3><div class="grid"><div class="field"><label>First weight (T-M-R-P)</label><div class="grid"><input id="aT" type="number" placeholder="T" value="0"><input id="aM" type="number" placeholder="M" value="0"><input id="aR" type="number" placeholder="R" value="0"><input id="aP" type="number" placeholder="P" value="0"></div></div><div class="field"><label>Second weight (T-M-R-P)</label><div class="grid"><input id="bT" type="number" placeholder="T" value="0"><input id="bM" type="number" placeholder="M" value="0"><input id="bR" type="number" placeholder="R" value="0"><input id="bP" type="number" placeholder="P" value="0"></div></div></div><div class="field"><label>Operation</label><select id="calcOp"><option value="add">Addition (+)</option><option value="sub">Subtraction (−)</option></select></div><button id="doCalc">Calculate weight</button><div class="result" id="calcResult">0-0-0-0</div></div>
+<div class="card"><h3>Quick jewellery calculations</h3><div class="field"><label>Weight (grams)</label><input id="quickWeight" type="number" min="0" step="0.001"></div><div class="field"><label>Purity (Karat)</label><select id="purity"><option value="24">24K</option><option value="22">22K</option><option value="21">21K</option><option value="20">20K</option><option value="18">18K</option></select></div><button id="purityCalc">Calculate pure gold content</button><div class="result" id="purityResult">0.000 g pure gold</div><div class="muted">Pure gold content = entered weight × karat ÷ 24.</div></div>
+</section>
+<div class="card"><div class="actions"><button class="secondary" id="exportData">Export backup</button><button class="secondary" id="importBtn">Import backup</button><button class="danger" id="clearData">Clear all app data</button><input type="file" id="importFile" accept="application/json" class="hidden"></div><div class="muted">Data is saved on this device. Export backups regularly.</div></div>
+</main>
+<script>
+const TOLA_G=11.6638, POINTS_TOLA=960;
+const $=id=>document.getElementById(id);
+const num=id=>Math.max(0,Number($(id).value)||0);
+const fmt=n=>Number(n||0).toLocaleString('en-PK',{maximumFractionDigits:3});
+const money=n=>'PKR '+Number(n||0).toLocaleString('en-PK',{maximumFractionDigits:2});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let db=JSON.parse(localStorage.getItem('snapgold_db')||'{"cash":[],"stock":[],"buys":[]}');
+function persist(){localStorage.setItem('snapgold_db',JSON.stringify(db))}
+function points(t,m,r,p){return t*960+m*80+r*10+p}
+function gramsFromPoints(p){return p*TOLA_G/960}
+function partsFromPoints(p){p=Math.max(0,Math.round(p));let t=Math.floor(p/960);p%=960;let m=Math.floor(p/80);p%=80;let r=Math.floor(p/10);return [t,m,r,p%10]}
+function traditionalText(p){return partsFromPoints(p).join('-')}
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+$('buyUnit').onchange=()=>{let g=$('buyUnit').value==='gram';$('jTrad').classList.toggle('hidden',g);$('jGram').classList.toggle('hidden',!g)};
+$('cutUnit').onchange=()=>{let g=$('cutUnit').value==='gram';$('cutTrad').classList.toggle('hidden',g);$('cutGram').classList.toggle('hidden',!g)};
+$('priceBasis').onchange=()=>{$('rateUnit').textContent='PKR / '+($('priceBasis').value==='tola'?'Tola':'Gram')};
+$('cutBasis').onchange=()=>{let b=$('cutBasis').value;$('cutLabel1').textContent=b==='tola'?'Cut Masha':b==='masha'?'Cut Ratti':'Cut Tola';$('cutLabel2').textContent=b==='tola'?'Cut Ratti':b==='masha'?'Cut Point':'Cut Masha';$('cutLabel3').textContent=b==='tola'?'Cut Point':'Extra Point'};
+function buyCalc(){
+ let trad=$('buyUnit').value==='traditional';
+ let gross=trad?gramsFromPoints(points(num('jT'),num('jM'),num('jR'),num('jP'))):num('jG');
+ let stone=num('stone');
+ let cut=0, basis=$('cutBasis').value;
+ if($('cutUnit').value==='gram')cut=num('cG');
+ else {let cp= basis==='tola'?points(0,num('cM'),num('cR'),num('cP')):num('cR')*10+num('cP');
+   let factor=basis==='tola'?gross/TOLA_G:basis==='masha'?gross/(TOLA_G/12):1;
+   cut=gramsFromPoints(cp)*factor;
+ }
+ let net=Math.max(0,gross-stone-cut);
+ let rate=num('goldRate'), price=$('priceBasis').value==='tola'?rate/TOLA_G:rate;
+ let val=net*price;
+ $('grossOut').textContent=fmt(gross)+' g';$('stoneOut').textContent=fmt(stone)+' g';$('cutOut').textContent=fmt(cut)+' g';$('netWeight').textContent=fmt(net)+' g';$('valueOut').textContent=money(val);
+ return {gross,stone,cut,net,rate,val,trad};
+}
+$('calculateBuy').onclick=buyCalc;
+['jT','jM','jR','jP','jG','stone','cM','cR','cP','cG','goldRate'].forEach(id=>$(id).addEventListener('input',buyCalc));
+$('autoRate').onclick=async()=>{
+ $('rateNote').textContent='Fetching international spot price and USD/PKR rate…';
+ try{
+  let [g,f]=await Promise.all([fetch('https://api.gold-api.com/price/XAU').then(r=>r.json()),fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json())]);
+  let usdOz=Number(g.price),pkr=Number(f.rates.PKR),perGram=usdOz/31.1034768*pkr,perTola=perGram*TOLA_G;
+  $('goldRate').value=($('priceBasis').value==='tola'?perTola:perGram).toFixed(2);buyCalc();
+  $('rateNote').textContent='Indicative international 24K estimate updated '+new Date().toLocaleString()+'. Local Sarafa premium/discount not included. Edit manually if needed.';
+ }catch(e){$('rateNote').textContent='Could not fetch live rate. Check internet or enter the local market rate manually.'}
+};
+function renderBuys(){ $('buyHistory').innerHTML=db.buys.slice().reverse().map(x=>`<div class="item"><div style="flex:1"><b>${esc(x.name||'Gold purchase')}</b><div class="muted">${x.date} · ${fmt(x.net)} g · ${money(x.val)}</div></div><button class="small secondary" onclick="makeSlip('${x.id}')">Slip</button><button class="small danger" onclick="delBuy('${x.id}')">Delete</button></div>`).join('')||'<p class="muted">No saved purchases yet.</p>'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('saveBuy').onclick=()=>{let r=buyCalc();if(!r.gross||!r.rate){alert('Enter jewellery weight and 24K rate first.');return}let x={id:uid(),name:$('buyName').value,date:new Date().toISOString().slice(0,10),...r};db.buys.push(x);persist();renderBuys();makeSlip(x.id)};
+function makeSlip(id){let x=db.buys.find(z=>z.id===id);if(!x)return;let c=document.createElement('canvas');c.width=900;c.height=1050;let q=c.getContext('2d');q.fillStyle='#111';q.fillRect(0,0,900,1050);q.fillStyle='#d4af37';q.font='bold 54px Arial';q.fillText('SNAP GOLD',60,100);q.fillStyle='#fff';q.font='30px Arial';q.fillText('GOLD PURCHASE SLIP',60,170);q.font='27px Arial';let lines=[`Name: ${x.name||'-'}`,`Date: ${x.date}`,`Jewellery Weight: ${fmt(x.gross)} g`,`Stone Deduction: ${fmt(x.stone)} g`,`Cut Deduction: ${fmt(x.cut)} g`,`Net Gold Weight: ${fmt(x.net)} g`,`24K Rate: ${money(x.rate)} / ${$('priceBasis').value}`,`TOTAL VALUE: ${money(x.val)}`];lines.forEach((t,i)=>q.fillText(t,60,270+i*75));q.fillStyle='#d4af37';q.fillRect(60,900,780,3);q.fillStyle='#aaa';q.font='20px Arial';q.fillText('Generated by Snap Gold',60,950);let url=c.toDataURL('image/png');if(window.Android&&Android.saveImage)Android.saveImage(url,'SnapGold_'+x.date+'.png');else{let a=document.createElement('a');a.href=url;a.download='SnapGold_'+x.date+'.png';a.click()}}
+window.delBuy=id=>{if(confirm('Delete this purchase record?')){db.buys=db.buys.filter(x=>x.id!==id);persist();renderBuys()}};
+function renderCash(){let inc=db.cash.filter(x=>x.type==='income').reduce((a,x)=>a+x.amount,0),out=db.cash.filter(x=>x.type==='expense').reduce((a,x)=>a+x.amount,0);$('cashIncome').textContent=fmt(inc);$('cashExpense').textContent=fmt(out);$('cashBalance').textContent=fmt(inc-out);let f=$('cashFilter').value;let arr=db.cash.filter(x=>!f||x.date===f).slice().reverse();$('cashList').innerHTML=arr.map(x=>`<div class="card"><div class="item"><div style="flex:1"><b>${esc(x.name)}</b> <span class="pill">${x.type}</span><div class="muted">${x.date} · ${esc(x.detail)}</div><b style="color:${x.type==='income'?'#72c99a':'#e36d6d'}">${money(x.amount)}</b></div><button class="small secondary" onclick="editCash('${x.id}')">Edit</button><button class="small danger" onclick="deleteCash('${x.id}')">Delete</button></div></div>`).join('')||'<p class="muted">No entries found.</p>'}
+$('cashDate').value=new Date().toISOString().slice(0,10);$('cashFilter').onchange=renderCash;
+$('saveCash').onclick=()=>{let id=$('cashEditId').value, obj={id:id||uid(),type:$('cashType').value,date:$('cashDate').value,name:$('cashName').value.trim(),amount:num('cashAmount'),detail:$('cashDetail').value};if(!obj.date||!obj.name||obj.amount<=0){alert('Date, name and amount are required.');return}if(id){db.cash=db.cash.map(x=>x.id===id?obj:x)}else db.cash.push(obj);persist();clearCashForm();renderCash()};
+function clearCashForm(){$('cashEditId').value='';$('cashName').value='';$('cashAmount').value='';$('cashDetail').value='';$('cashDate').value=new Date().toISOString().slice(0,10);$('saveCash').textContent='Save entry';$('cancelCashEdit').classList.add('hidden')}
+window.editCash=id=>{let x=db.cash.find(z=>z.id===id);$('cashEditId').value=id;$('cashType').value=x.type;$('cashDate').value=x.date;$('cashName').value=x.name;$('cashAmount').value=x.amount;$('cashDetail').value=x.detail;$('saveCash').textContent='Update entry';$('cancelCashEdit').classList.remove('hidden');window.scrollTo(0,0)};
+window.deleteCash=id=>{if(confirm('Delete this cash entry?')){db.cash=db.cash.filter(x=>x.id!==id);persist();renderCash()}};
+$('cancelCashEdit').onclick=clearCashForm;
+async function saveStock(){let id=$('stockEditId').value,file=$('stockPhoto').files[0],photo='';if(file)photo=await new Promise(res=>{let r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(file)});let old=db.stock.find(x=>x.id===id);let x={id:id||uid(),metal:$('stockMetal').value,name:$('stockName').value.trim(),weight:num('stockWeight'),qty:Math.max(1,Math.floor(num('stockQty'))),photo:photo||(old?.photo||'')};if(!x.name||!x.weight){alert('Enter item name and weight.');return}if(id)db.stock=db.stock.map(z=>z.id===id?x:z);else db.stock.push(x);persist();clearStockForm();renderStock()}
+$('saveStock').onclick=saveStock;
+function clearStockForm(){$('stockEditId').value='';$('stockName').value='';$('stockWeight').value='';$('stockQty').value=1;$('stockPhoto').value='';$('saveStock').textContent='Save stock item';$('cancelStockEdit').classList.add('hidden')}
+$('cancelStockEdit').onclick=clearStockForm;
+function renderStock(){let gold=db.stock.filter(x=>x.metal==='Gold'),silver=db.stock.filter(x=>x.metal==='Silver');$('goldItems').textContent=gold.length;$('silverItems').textContent=silver.length;$('stockQtyTotal').textContent=db.stock.reduce((a,x)=>a+x.qty,0);$('stockWeightTotal').textContent=fmt(db.stock.reduce((a,x)=>a+x.weight*x.qty,0))+' g';function list(a){return a.map(x=>`<div class="item" style="margin:10px 0"><img class="thumb" src="${x.photo||''}" onerror="this.style.visibility='hidden'"><div style="flex:1"><b>${esc(x.name)}</b><div class="muted">${x.qty} pcs · ${fmt(x.weight)} g each · ${fmt(x.qty*x.weight)} g</div></div><button class="small secondary" onclick="editStock('${x.id}')">Edit</button><button class="small danger" onclick="deleteStock('${x.id}')">×</button></div>`).join('')||'<p class="muted">Empty</p>'};$('goldStockList').innerHTML=list(gold);$('silverStockList').innerHTML=list(silver)}
+window.editStock=id=>{let x=db.stock.find(z=>z.id===id);$('stockEditId').value=id;$('stockMetal').value=x.metal;$('stockName').value=x.name;$('stockWeight').value=x.weight;$('stockQty').value=x.qty;$('saveStock').textContent='Update stock';$('cancelStockEdit').classList.remove('hidden');window.scrollTo(0,0)};
+window.deleteStock=id=>{if(confirm('Delete this stock item?')){db.stock=db.stock.filter(x=>x.id!==id);persist();renderStock()}};
+$('gramsIn').oninput=()=>{$('gramResult').textContent=traditionalText(num('gramsIn')/TOLA_G*960)};
+['vT','vM','vR','vP'].forEach(id=>$(id).oninput=()=>{$('tradResult').textContent=fmt(gramsFromPoints(points(num('vT'),num('vM'),num('vR'),num('vP'))))+' g'});
+$('doCalc').onclick=()=>{let a=points(num('aT'),num('aM'),num('aR'),num('aP')),b=points(num('bT'),num('bM'),num('bR'),num('bP'));let v=$('calcOp').value==='add'?a+b:a-b;if(v<0){alert('Result is negative.');return}$('calcResult').textContent=traditionalText(v)};
+$('purityCalc').onclick=()=>{$('purityResult').textContent=fmt(num('quickWeight')*Number($('purity').value)/24)+' g pure gold'};
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='SnapGold_Backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.cash)||!Array.isArray(d.stock)||!Array.isArray(d.buys))throw 0;db=d;persist();refresh();alert('Backup restored')}catch(_){alert('Invalid backup file')}};r.readAsText(f)};
+$('clearData').onclick=()=>{if(confirm('Permanently clear all Snap Gold data on this device?')){db={cash:[],stock:[],buys:[]};persist();refresh()}};
+function refresh(){renderBuys();renderCash();renderStock();buyCalc()}
+refresh();
+</script></body></html>
