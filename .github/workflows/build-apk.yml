@@ -1,3 +1,4 @@
+
 name: Build Snap Gold APK
 
 on:
@@ -8,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -23,11 +25,19 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Extract Project
+        run: |
+          mkdir project
+          unzip -q Snap_Gold_Android_Project.zip -d project
+          BUILD_DIR="$(dirname "$(find project -name settings.gradle -type f -print -quit)")"
+          echo "BUILD_DIR=$BUILD_DIR" >> $GITHUB_ENV
+
       - name: Build APK
-        run: gradle assembleDebug
+        run: gradle -p "$BUILD_DIR" assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Snap-Gold-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: project/**/app/build/outputs/apk/debug/app-debug.apk
+          
